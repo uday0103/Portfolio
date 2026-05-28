@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uday Kumar Botlagunta — Cybersecurity Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#050c0a;
+    --bg2:#0a1410;
+    --bg3:#0f1f18;
+    --green:#00ff88;
+    --green2:#00cc6a;
+    --green3:#004d28;
+    --dim:#1a2e24;
+    --text:#c8ffe8;
+    --muted:#5a8a70;
+    --white:#eefff6;
+    --accent:#00ffcc;
+    --warn:#ffb700;
+    --mono:'Share Tech Mono',monospace;
+    --sans:'Syne',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;line-height:1.7}
+
+  /* Scanline overlay */
+  body::before{
+    content:'';position:fixed;inset:0;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,136,0.015) 2px,rgba(0,255,136,0.015) 4px);
+    pointer-events:none;z-index:1000
+  }
+
+  /* Grid bg */
+  body::after{
+    content:'';position:fixed;inset:0;
+    background-image:linear-gradient(rgba(0,255,136,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.04) 1px,transparent 1px);
+    background-size:50px 50px;
+    pointer-events:none;z-index:0
+  }
+
+  section,nav,footer{position:relative;z-index:1}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:999;
+    padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;
+    background:rgba(5,12,10,0.85);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--green3)
+  }
+  .logo{font-family:var(--mono);color:var(--green);font-size:1rem;letter-spacing:.1em}
+  .logo span{color:var(--muted)}
+  nav ul{list-style:none;display:flex;gap:2rem}
+  nav ul a{font-family:var(--mono);font-size:.8rem;color:var(--muted);text-decoration:none;letter-spacing:.08em;transition:color .2s}
+  nav ul a:hover{color:var(--green)}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    padding:8rem 4rem 4rem;
+    position:relative;overflow:hidden
+  }
+  .hero-content{max-width:720px}
+  .hero-tag{
+    font-family:var(--mono);font-size:.75rem;color:var(--green);
+    letter-spacing:.2em;margin-bottom:1.5rem;
+    display:flex;align-items:center;gap:.75rem
+  }
+  .hero-tag::before{content:'';width:40px;height:1px;background:var(--green);display:inline-block}
+  h1{
+    font-size:clamp(2.8rem,6vw,5rem);font-weight:800;
+    color:var(--white);line-height:1.05;margin-bottom:1rem;
+    font-family:var(--sans)
+  }
+  h1 .name-highlight{color:var(--green);display:block}
+  .hero-sub{
+    font-family:var(--mono);font-size:1rem;color:var(--accent);
+    margin-bottom:1.5rem;letter-spacing:.05em
+  }
+  .hero-sub .cursor{
+    display:inline-block;width:10px;height:1.1em;
+    background:var(--accent);margin-left:2px;
+    animation:blink .8s step-end infinite;vertical-align:middle
+  }
+  @keyframes blink{50%{opacity:0}}
+  .hero-desc{font-size:1.05rem;color:var(--muted);max-width:540px;margin-bottom:2.5rem;line-height:1.8}
+  .hero-links{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;
+    padding:.7rem 1.6rem;border:1px solid var(--green);color:var(--green);
+    background:transparent;text-decoration:none;transition:all .25s;
+    display:inline-flex;align-items:center;gap:.5rem;cursor:pointer
+  }
+  .btn:hover{background:var(--green);color:var(--bg)}
+  .btn-ghost{border-color:var(--muted);color:var(--muted)}
+  .btn-ghost:hover{background:var(--muted);color:var(--bg)}
+
+  /* stat bar */
+  .hero-stats{
+    display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;
+    border-top:1px solid var(--dim)
+  }
+  .stat-item{text-align:left}
+  .stat-num{font-size:1.8rem;font-weight:800;color:var(--green);font-family:var(--sans)}
+  .stat-lbl{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.12em}
+
+  /* floating terminal deco */
+  .hero-terminal{
+    position:absolute;right:4rem;top:50%;transform:translateY(-50%);
+    width:340px;background:var(--bg2);border:1px solid var(--green3);
+    padding:1.25rem;opacity:.6
+  }
+  .term-bar{display:flex;gap:.4rem;margin-bottom:.75rem;align-items:center}
+  .term-dot{width:10px;height:10px;border-radius:50%}
+  .term-line{font-family:var(--mono);font-size:.72rem;color:var(--green);line-height:1.9}
+  .term-line .p{color:var(--accent)}
+  .term-line .c{color:var(--muted)}
+  .term-line .w{color:var(--warn)}
+  @media(max-width:900px){.hero-terminal{display:none}.hero{padding:7rem 2rem 4rem}}
+
+  /* SECTIONS */
+  section{padding:5rem 4rem}
+  @media(max-width:700px){section{padding:4rem 1.5rem}}
+  .sec-label{
+    font-family:var(--mono);font-size:.7rem;color:var(--green);
+    letter-spacing:.25em;margin-bottom:.5rem;display:block
+  }
+  h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:var(--white);margin-bottom:2.5rem;line-height:1.1}
+  .underline-green{display:inline-block;border-bottom:2px solid var(--green);padding-bottom:2px}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .skill-card{
+    background:var(--bg2);border:1px solid var(--dim);padding:1.5rem;
+    transition:border-color .2s,transform .2s
+  }
+  .skill-card:hover{border-color:var(--green3);transform:translateY(-2px)}
+  .skill-card-title{
+    font-family:var(--mono);font-size:.75rem;color:var(--green);
+    letter-spacing:.15em;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem
+  }
+  .skill-card-title::before{content:'>';color:var(--accent)}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+  .tag{
+    font-family:var(--mono);font-size:.7rem;padding:.3rem .7rem;
+    border:1px solid var(--dim);color:var(--muted);
+    transition:all .2s
+  }
+  .tag:hover{border-color:var(--green);color:var(--green)}
+  .tag.highlight{border-color:var(--green3);color:var(--green)}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .project-card{
+    background:var(--bg2);border:1px solid var(--dim);
+    padding:2rem;position:relative;overflow:hidden;
+    transition:border-color .25s,transform .2s
+  }
+  .project-card::after{
+    content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+    background:var(--green3);transition:background .25s
+  }
+  .project-card:hover{border-color:var(--green3);transform:translateY(-3px)}
+  .project-card:hover::after{background:var(--green)}
+  .project-num{
+    font-family:var(--mono);font-size:.7rem;color:var(--muted);
+    margin-bottom:.75rem;letter-spacing:.1em
+  }
+  .project-title{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.75rem;line-height:1.3}
+  .project-desc{font-size:.88rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.7}
+  .project-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+  .project-tag{
+    font-family:var(--mono);font-size:.65rem;padding:.2rem .6rem;
+    background:var(--green3);color:var(--green2);border-radius:2px
+  }
+  .project-link{
+    display:inline-flex;align-items:center;gap:.4rem;
+    font-family:var(--mono);font-size:.7rem;color:var(--green);
+    text-decoration:none;margin-top:1rem;letter-spacing:.08em;
+    border-bottom:1px solid transparent;transition:border-color .2s
+  }
+  .project-link:hover{border-color:var(--green)}
+
+  /* INTERNSHIPS */
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{
+    content:'';position:absolute;left:0;top:.5rem;bottom:.5rem;
+    width:1px;background:var(--dim)
+  }
+  .tl-item{position:relative;margin-bottom:3rem}
+  .tl-item::before{
+    content:'';position:absolute;left:-2rem;top:.4rem;
+    width:9px;height:9px;border:1px solid var(--green);background:var(--bg);
+    border-radius:0;transform:rotate(45deg)
+  }
+  .tl-company{
+    font-family:var(--mono);font-size:.7rem;color:var(--green);
+    letter-spacing:.15em;margin-bottom:.25rem
+  }
+  .tl-title{font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:.75rem}
+  .tl-points{list-style:none}
+  .tl-points li{
+    font-size:.9rem;color:var(--muted);margin-bottom:.4rem;
+    padding-left:1.2rem;position:relative;line-height:1.6
+  }
+  .tl-points li::before{content:'→';position:absolute;left:0;color:var(--green);font-size:.75rem;top:.05rem}
+
+  /* CERTIFICATIONS */
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+  .cert-card{
+    background:var(--bg2);border:1px solid var(--dim);
+    padding:1.25rem 1.5rem;
+    display:flex;align-items:flex-start;gap:.75rem;
+    transition:border-color .2s
+  }
+  .cert-card:hover{border-color:var(--green3)}
+  .cert-icon{
+    width:32px;height:32px;border:1px solid var(--green3);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--green);font-family:var(--mono);font-size:.7rem;flex-shrink:0
+  }
+  .cert-name{font-size:.88rem;color:var(--white);font-weight:600;margin-bottom:.2rem}
+  .cert-issuer{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+
+  /* ACHIEVEMENTS */
+  .ach-list{display:flex;flex-direction:column;gap:1rem}
+  .ach-item{
+    display:flex;align-items:flex-start;gap:1rem;
+    background:var(--bg2);border:1px solid var(--dim);padding:1.25rem 1.5rem;
+    transition:border-color .2s
+  }
+  .ach-item:hover{border-color:var(--green3)}
+  .ach-badge{
+    font-family:var(--mono);font-size:.65rem;padding:.25rem .6rem;
+    background:rgba(0,255,136,0.08);border:1px solid var(--green3);
+    color:var(--green);white-space:nowrap;flex-shrink:0;letter-spacing:.08em
+  }
+  .ach-text{font-size:.92rem;color:var(--muted);line-height:1.6}
+
+  /* CONTACT */
+  .contact-wrap{
+    background:var(--bg2);border:1px solid var(--dim);
+    padding:3rem;display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem
+  }
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;width:100%}
+  .contact-item{display:flex;align-items:center;gap:.75rem}
+  .contact-label{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.15rem}
+  .contact-val{font-size:.9rem;color:var(--text)}
+  .contact-val a{color:var(--green);text-decoration:none}
+  .contact-val a:hover{text-decoration:underline}
+
+  /* FOOTER */
+  footer{
+    border-top:1px solid var(--dim);padding:2rem 4rem;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem
+  }
+  footer p{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+
+  /* FADE IN */
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.visible{opacity:1;transform:none}
+
+  /* divider */
+  .divider{height:1px;background:var(--dim);margin:0}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span>~/</span>uday_kumar.sh</div>
+  <ul>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">SOC Analyst · Cybersecurity Enthusiast</div>
+    <h1>
+      Securing the<br/>
+      <span class="name-highlight">Digital Frontier</span>
+    </h1>
+    <div class="hero-sub">root@udaykumar:~$ <span id="typed"></span><span class="cursor"></span></div>
+    <p class="hero-desc">
+      Motivated cybersecurity professional with hands-on expertise in network security, ethical hacking,
+      vulnerability assessment, SIEM tools, and full-stack development — ready to defend and detect.
+    </p>
+    <div class="hero-links">
+      <a class="btn" href="https://github.com/uday0103" target="_blank">GitHub Profile ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/uday-kumar-0b5564348/" target="_blank">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="#contact">Contact Me</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">8.17</div><div class="stat-lbl">CGPA</div></div>
+      <div class="stat-item"><div class="stat-num">3+</div><div class="stat-lbl">Projects</div></div>
+      <div class="stat-item"><div class="stat-num">6</div><div class="stat-lbl">Certifications</div></div>
+      <div class="stat-item"><div class="stat-num">2</div><div class="stat-lbl">Internships</div></div>
+    </div>
+  </div>
+
+  <div class="hero-terminal">
+    <div class="term-bar">
+      <div class="term-dot" style="background:#ff5f57"></div>
+      <div class="term-dot" style="background:#ffbd2e"></div>
+      <div class="term-dot" style="background:#28c840"></div>
+    </div>
+    <div class="term-line"><span class="p">uday@soc</span>:~$ nmap -sV target.local</div>
+    <div class="term-line"><span class="c"># Scanning 1000 ports...</span></div>
+    <div class="term-line"><span class="w">PORT&nbsp;&nbsp;&nbsp; STATE SERVICE</span></div>
+    <div class="term-line">22/tcp &nbsp;open &nbsp;ssh OpenSSH 8.2</div>
+    <div class="term-line">80/tcp &nbsp;open &nbsp;http nginx 1.18</div>
+    <div class="term-line">443/tcp open &nbsp;https</div>
+    <div class="term-line"><span class="c"># Nmap done: 1 host up</span></div>
+    <div class="term-line" style="margin-top:.5rem"><span class="p">uday@soc</span>:~$ splunk search</div>
+    <div class="term-line"><span class="c"># Analyzing logs... threat detected</span></div>
+    <div class="term-line"><span class="w">[ALERT] Suspicious activity: 403×48</span></div>
+    <div class="term-line"><span class="p">uday@soc</span>:~$ _</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <span class="sec-label">// 01 — TECHNICAL SKILLS</span>
+    <h2><span class="underline-green">Arsenal</span> & Tooling</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">Cybersecurity Tools</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Kali Linux</span>
+        <span class="tag highlight">Nmap</span>
+        <span class="tag highlight">Wireshark</span>
+        <span class="tag highlight">Burp Suite</span>
+        <span class="tag highlight">Metasploit</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">SOC & SIEM</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Splunk</span>
+        <span class="tag highlight">SIEM Basics</span>
+        <span class="tag highlight">EDR</span>
+        <span class="tag highlight">Incident Triage</span>
+        <span class="tag highlight">Log Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">Security Concepts</div>
+      <div class="skill-tags">
+        <span class="tag">SOC Operations</span>
+        <span class="tag">Incident Response</span>
+        <span class="tag">Threat Detection</span>
+        <span class="tag">Vulnerability Assessment</span>
+        <span class="tag">OWASP Top 10</span>
+        <span class="tag">Firewalls · TCP/IP · DNS</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">Languages & Dev</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">SQL</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Git / GitHub</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-in">
+    <span class="sec-label">// 02 — PROJECTS</span>
+    <h2>What I've <span class="underline-green">Built</span></h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_01.exe</div>
+      <div class="project-title">Privacy Protection & Intrusion Prevention in Cloudlet-based Medical Data Exchange</div>
+      <div class="project-desc">Secure cloudlet-based healthcare data exchange system with NTRU encryption for data transmission and a custom Intrusion Detection System (IDS) to detect unauthorized access.</div>
+      <div class="project-tags">
+        <span class="project-tag">NTRU Encryption</span>
+        <span class="project-tag">IDS</span>
+        <span class="project-tag">Healthcare Security</span>
+        <span class="project-tag">Cloudlet</span>
+      </div>
+      <a class="project-link" href="https://github.com/uday0103" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_02.exe</div>
+      <div class="project-title">Tourly — Travel Booking Platform</div>
+      <div class="project-desc">Full-stack booking platform built with Spring Boot and MySQL. Features role-based access control, booking workflows, and REST APIs handling user registration, bookings, and admin operations.</div>
+      <div class="project-tags">
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">RBAC</span>
+      </div>
+      <a class="project-link" href="https://github.com/uday0103" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_03.exe</div>
+      <div class="project-title">Leave Management System</div>
+      <div class="project-desc">Automated leave approval system built with Microsoft Power Apps & Power Automate. Reduced manual processing time by 50% and improved record accuracy by 30% via SharePoint integration.</div>
+      <div class="project-tags">
+        <span class="project-tag">Power Apps</span>
+        <span class="project-tag">Power Automate</span>
+        <span class="project-tag">SharePoint</span>
+        <span class="project-tag">Workflow Automation</span>
+      </div>
+      <a class="project-link" href="https://github.com/uday0103" target="_blank">View on GitHub ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTERNSHIPS -->
+<section id="experience">
+  <div class="fade-in">
+    <span class="sec-label">// 03 — EXPERIENCE</span>
+    <h2>Internship <span class="underline-green">Timeline</span></h2>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item fade-in">
+      <div class="tl-company">[ CODE TANTRA ]</div>
+      <div class="tl-title">Java Full Stack Internship</div>
+      <ul class="tl-points">
+        <li>Built full-stack web applications using Java, Spring Boot, and MySQL.</li>
+        <li>Deployed 10+ REST APIs supporting CRUD operations, improving backend response efficiency by 25%.</li>
+        <li>Optimized SQL queries to improve data retrieval performance.</li>
+        <li>Implemented authentication and role-based access control mechanisms.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-company">[ 42 LEARN ]</div>
+      <div class="tl-title">Data Science + AI/ML — BigQuery & Tableau</div>
+      <ul class="tl-points">
+        <li>Performed data analysis on datasets with 10,000+ records using Python and Pandas.</li>
+        <li>Built classification models achieving 90%+ validation accuracy.</li>
+        <li>Generated interactive dashboards using Tableau for reporting insights.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="fade-in">
+    <span class="sec-label">// 04 — CERTIFICATIONS</span>
+    <h2>Validated <span class="underline-green">Knowledge</span></h2>
+  </div>
+  <div class="certs-grid fade-in">
+    <div class="cert-card">
+      <div class="cert-icon">SEC</div>
+      <div><div class="cert-name">Cybersecurity Foundations Training</div><div class="cert-issuer">CyberFrat</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">LNX</div>
+      <div><div class="cert-name">Linux Fundamentals</div><div class="cert-issuer">Spoken Tutorials</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">NET</div>
+      <div><div class="cert-name">JNCIA-Junos</div><div class="cert-issuer">Juniper Networks</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">PY</div>
+      <div><div class="cert-name">Mastering Python</div><div class="cert-issuer">Infosys</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">GIT</div>
+      <div><div class="cert-name">Git</div><div class="cert-issuer">Spoken Tutorials</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">DEV</div>
+      <div><div class="cert-name">Java Full Stack</div><div class="cert-issuer">CodeTantra</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="fade-in">
+    <span class="sec-label">// 05 — ACHIEVEMENTS</span>
+    <h2>Wins & <span class="underline-green">Recognition</span></h2>
+  </div>
+  <div class="ach-list fade-in">
+    <div class="ach-item">
+      <span class="ach-badge">🥉 3RD PLACE</span>
+      <span class="ach-text">Awarded 3rd place in a PPT competition on National Science Day — presented complex scientific concepts clearly and compellingly.</span>
+    </div>
+    <div class="ach-item">
+      <span class="ach-badge">🥉 3RD PRIZE</span>
+      <span class="ach-text">Developed a React-based UI for a Fake News Detector, securing 3rd prize in a project expo — combining ML with frontend engineering.</span>
+    </div>
+    <div class="ach-item">
+      <span class="ach-badge">👥 TEAM LEAD</span>
+      <span class="ach-text">Led a team of 8 to prototype a Leave Management System with real-time approval tracking — delivering a fully functional solution under time pressure.</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in">
+    <span class="sec-label">// 06 — CONTACT</span>
+    <h2>Let's <span class="underline-green">Connect</span></h2>
+  </div>
+  <div class="contact-wrap fade-in">
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">EMAIL</div>
+          <div class="contact-val"><a href="mailto:udhaykumar9542@gmail.com">udhaykumar9542@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">PHONE</div>
+          <div class="contact-val">+91 9542804284</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">LOCATION</div>
+          <div class="contact-val">Hyderabad, India</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">GITHUB</div>
+          <div class="contact-val"><a href="https://github.com/uday0103" target="_blank">github.com/uday0103</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">LINKEDIN</div>
+          <div class="contact-val"><a href="https://www.linkedin.com/in/uday-kumar-0b5564348/" target="_blank">linkedin.com/in/uday-kumar</a></div>
+        </div>
+      </div>
+    </div>
+    <a class="btn" href="mailto:udhaykumar9542@gmail.com">Send a Message ↗</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Uday Kumar Botlagunta — Cybersecurity Portfolio</p>
+  <p style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">[ status: open_to_opportunities ]</p>
+</footer>
+
+<script>
+// Typewriter
+const phrases = ['whoami','SOC Analyst','Ethical Hacker','Full Stack Dev'];
+let pi=0,ci=0,del=false;
+const el=document.getElementById('typed');
+function type(){
+  const phrase=phrases[pi];
+  if(!del){el.textContent=phrase.slice(0,++ci);if(ci===phrase.length){del=true;setTimeout(type,1800);return}}
+  else{el.textContent=phrase.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length}}
+  setTimeout(type,del?60:100)
+}
+type();
+
+// Fade in observer
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
